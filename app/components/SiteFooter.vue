@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { products, services, siteConfig } from '~/data/site'
+import { getVisibleProducts, services, siteConfig } from '~/data/site'
 
 const year = new Date().getFullYear()
+const visibleProducts = getVisibleProducts()
 </script>
 
 <template>
@@ -27,7 +28,7 @@ const year = new Date().getFullYear()
       <div>
         <h3>Products</h3>
         <ul class="footer-links">
-          <li v-for="product in products" :key="product.slug">
+          <li v-for="product in visibleProducts" :key="product.slug">
             <NuxtLink :to="`/products/${product.slug}`">{{ product.name }}</NuxtLink>
           </li>
         </ul>

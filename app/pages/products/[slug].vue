@@ -14,10 +14,11 @@ if (!matchedProduct) {
 }
 
 const product = matchedProduct
+const isPlatform = computed(() => product.kind === 'platform')
 const { releases } = useProductReleases(product)
 const latestRelease = computed(() => releases.value[0] ?? null)
 const olderReleases = computed(() => releases.value.slice(1))
-const purchaseUrl = computed(() => product.purchaseUrl)
+const purchaseUrl = computed(() => product.purchaseUrl ?? '')
 const latestDownloadUrl = computed(() => {
   const src = product.releaseSource
   if (
@@ -31,19 +32,36 @@ const latestDownloadUrl = computed(() => {
   return latestRelease.value?.downloads?.[0]?.url || purchaseUrl.value
 })
 
-const heroActions = computed(() => [
-  {
-    label: 'Purchase a license',
-    to: purchaseUrl.value,
-    external: true
-  },
-  {
-    label: 'Download latest version',
-    to: latestDownloadUrl.value,
-    external: true,
-    variant: 'secondary' as const
+const heroActions = computed(() => {
+  if (isPlatform.value) {
+    return [
+      {
+        label: 'View the demo',
+        to: product.demoUrl ?? '/contact',
+        external: Boolean(product.demoUrl)
+      },
+      {
+        label: 'Let\'s get in touch!',
+        to: '/contact',
+        variant: 'secondary' as const
+      }
+    ]
   }
-])
+
+  return [
+    {
+      label: 'Purchase a license',
+      to: purchaseUrl.value,
+      external: true
+    },
+    {
+      label: 'Download latest version',
+      to: latestDownloadUrl.value,
+      external: true,
+      variant: 'secondary' as const
+    }
+  ]
+})
 
 useSeoMeta({
   title: product.name,
@@ -61,6 +79,11 @@ function hasPolarCheckoutId() {
 const showPolarCheckoutThanks = ref(false)
 
 function syncPolarCheckoutThanks() {
+  if (isPlatform.value) {
+    showPolarCheckoutThanks.value = false
+    return
+  }
+
   showPolarCheckoutThanks.value = hasPolarCheckoutId()
 }
 
@@ -88,6 +111,7 @@ watch(() => route.query.checkout_id, () => {
 <template>
   <div>
     <PurchaseThanksDialog
+      v-if="!isPlatform"
       :open="showPolarCheckoutThanks"
       :product-name="product.name"
       @close="dismissPolarCheckoutThanks"
@@ -117,7 +141,7 @@ watch(() => route.query.checkout_id, () => {
           <img :src="product.featureImage.src" :alt="product.featureImage.alt">
         </div>
 
-        <div v-else class="card">
+        <div v-else-if="!isPlatform" class="card">
           <p class="eyebrow">Purchase</p>
           <h3>Get your license and start playing.</h3>
           <p>
@@ -135,7 +159,57 @@ watch(() => route.query.checkout_id, () => {
       </div>
     </section>
 
-    <section class="section-block">
+    <section v-if="isPlatform && product.features?.length" class="section-block section-block--soft">
+      <div class="container">
+        <SectionHeading
+          eyebrow="Features"
+          title="Built for busy restaurant teams"
+        />
+
+        <div class="card">
+          <ul class="bullet-list features-list">
+            <li v-for="feature in product.features" :key="feature">{{ feature }}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section v-if="isPlatform && product.pricingPlans?.length" class="section-block">
+      <div class="container">
+        <SectionHeading
+          eyebrow="Pricing"
+          title="Simple monthly plans"
+          intro="Hosting is required to run your site. Add reservations and analytics whenever they make sense for your business."
+        />
+
+        <div class="card-grid pricing-grid">
+          <article
+            v-for="plan in product.pricingPlans"
+            :key="plan.name"
+            class="card card--feature pricing-card"
+          >
+            <p class="eyebrow">
+              {{ plan.optional ? 'Optional add-on' : 'Required' }}
+            </p>
+            <h3>{{ plan.name }}</h3>
+            <p class="pricing-card__price">
+              <strong>{{ plan.price }}</strong>
+              <span class="muted"> / {{ plan.period }}</span>
+            </p>
+            <p>{{ plan.description }}</p>
+          </article>
+        </div>
+
+        <div class="pricing-cta">
+          <p>Ready to get started or want to schedule a demo?</p>
+          <NuxtLink to="/contact" class="button button-primary">
+            Contact Us
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+
+    <section v-if="!isPlatform" class="section-block">
       <div class="container">
         <ReleasePanel
           :latest-release="latestRelease"
@@ -163,3 +237,35 @@ watch(() => route.query.checkout_id, () => {
     </section>
   </div>
 </template>
+
+<style scoped>
+.pricing-grid {
+  margin-top: 1.5rem;
+}
+
+.pricing-card__price {
+  margin: 0.75rem 0 1rem;
+  font-size: 1.35rem;
+}
+
+.pricing-card__price strong {
+  color: var(--text);
+}
+
+.features-list {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.pricing-cta {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.pricing-cta p {
+  margin: 0;
+}
+</style>

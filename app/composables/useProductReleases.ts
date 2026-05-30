@@ -58,7 +58,7 @@ function mapGitHubRelease(release: GitHubRelease): ProductRelease {
 }
 
 export function useProductReleases(product: ProductDefinition) {
-  const fallbackReleases = product.releases
+  const fallbackReleases = product.releases ?? []
 
   const { data, error, refresh, status } = useAsyncData<ProductRelease[]>(
     `product-releases-${product.slug}`,

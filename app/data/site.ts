@@ -52,17 +52,32 @@ export interface ProductDocument {
   sourcePath: string
 }
 
+export type ProductKind = 'software' | 'platform'
+
+export interface ProductPricingPlan {
+  name: string
+  price: string
+  period: string
+  description: string
+  optional?: boolean
+}
+
 export interface ProductDefinition {
   slug: string
   name: string
   tagline: string
   summary: string
   description: string[]
-  releaseFallbackTag: string
+  kind?: ProductKind
+  hidden?: boolean
+  releaseFallbackTag?: string
   releaseSource?: ProductReleaseSource
-  purchaseUrl: string
-  releases: ProductRelease[]
+  purchaseUrl?: string
+  demoUrl?: string
+  releases?: ProductRelease[]
   featureImage?: ProductFeatureImage
+  features?: string[]
+  pricingPlans?: ProductPricingPlan[]
   documents?: ProductDocument[]
 }
 
@@ -86,7 +101,7 @@ export const siteConfig = {
       label: 'Products',
       children: [
         { label: 'Q Virtual Amp', to: '/products/q-virtual-amp' },
-        { label: 'Quantum Photoboom', to: '/products/quantum-photoboom' }
+        { label: 'Tabletop', to: '/products/tabletop' }
       ]
     },
     {
@@ -270,6 +285,7 @@ export const products: ProductDefinition[] = [
   },
   {
     slug: 'quantum-photoboom',
+    hidden: true,
     name: 'Quantum Photoboom',
     tagline: 'RAW-capable photo editing with photobooks, precise adjustments, and flexible export',
     summary:
@@ -337,6 +353,55 @@ export const products: ProductDefinition[] = [
         ]
       }
     ]
+  },
+  {
+    slug: 'tabletop',
+    kind: 'platform',
+    name: 'Tabletop',
+    tagline: 'A restaurant website platform that gets you online fast',
+    summary:
+      'Tabletop helps restaurant owners launch and manage a professional web presence without a long build cycle. Connect your domain, keep your menu current, and give guests clear paths to order, reach out, or request a table.',
+    description: [
+      'Running a restaurant leaves little time for website upkeep. Tabletop bundles hosting, backups, and a visual editor so your site stays live and easy to update while you focus on service. Whether you run a neighborhood bistro, a catering company, or a fine dining room, Tabletop is ready to make your website work for you.'
+    ],
+    demoUrl: 'https://tabletop-demo.herbdesigngroup.com',
+    featureImage: {
+      src: '/tabletop/tabletop-interface.png',
+      alt: 'Screenshot of the Tabletop platform showing the website editor and content management tools.'
+    },
+    features: [
+      'Web hosting included. Connect your domain and you are live.',
+      'Built-in content management with menu import and export.',
+      'Links to third-party providers like DoorDash and Toast.',
+      'Contact form for customer outreach, ideal for catering inquiries.',
+      'Optional reservations: request workflows, guest tracking, and a management dashboard for fine dining teams.',
+      'Optional analytics: traffic, page visits, and content engagement metrics.'
+    ],
+    pricingPlans: [
+      {
+        name: 'Hosting Fee',
+        price: '$29.00',
+        period: 'month',
+        description:
+          'Core Tabletop platform access, website hosting, and visual content editor. Backups included.'
+      },
+      {
+        name: 'Reservations Fee',
+        price: '$19.00',
+        period: 'month',
+        description:
+          'Enables reservation request functionality, guest tracking, and a management dashboard.',
+        optional: true
+      },
+      {
+        name: 'Analytics Fee',
+        price: '$5.00',
+        period: 'month',
+        description:
+          'Enables visitor traffic tracking, page visits, and user engagement metrics.',
+        optional: true
+      }
+    ]
   }
 ]
 
@@ -350,6 +415,10 @@ export function getServiceBySlug(slug: string) {
 
 export function getProductBySlug(slug: string) {
   return products.find((product) => product.slug === slug)
+}
+
+export function getVisibleProducts() {
+  return products.filter((product) => !product.hidden)
 }
 
 export function getQvaDocumentBySlug(slug: string) {
