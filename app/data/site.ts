@@ -379,14 +379,14 @@ export const products: ProductDefinition[] = [
     ],
     pricingPlans: [
       {
-        name: 'Hosting Fee',
+        name: 'Hosting',
         price: '$29.00',
         period: 'month',
         description:
           'Core Tabletop platform access, website hosting, and visual content editor. Backups included.'
       },
       {
-        name: 'Reservations Fee',
+        name: 'Reservations',
         price: '$19.00',
         period: 'month',
         description:
@@ -394,7 +394,7 @@ export const products: ProductDefinition[] = [
         optional: true
       },
       {
-        name: 'Analytics Fee',
+        name: 'Analytics',
         price: '$5.00',
         period: 'month',
         description:
