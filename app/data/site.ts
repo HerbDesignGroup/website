@@ -49,7 +49,8 @@ export interface ProductDocument {
   title: string
   summary: string
   to: string
-  sourcePath: string
+  sourcePath?: string
+  external?: boolean
 }
 
 export type ProductKind = 'software' | 'platform'
@@ -77,6 +78,8 @@ export interface ProductDefinition {
   releases?: ProductRelease[]
   featureImage?: ProductFeatureImage
   features?: string[]
+  featuresTitle?: string
+  pricingIntro?: string
   pricingPlans?: ProductPricingPlan[]
   documents?: ProductDocument[]
 }
@@ -101,7 +104,8 @@ export const siteConfig = {
       label: 'Products',
       children: [
         { label: 'Q Virtual Amp', to: '/products/q-virtual-amp' },
-        { label: 'Tabletop', to: '/products/tabletop' }
+        { label: 'Tabletop', to: '/products/tabletop' },
+        { label: 'Portfolio', to: '/products/portfolio' }
       ]
     },
     {
@@ -369,6 +373,7 @@ export const products: ProductDefinition[] = [
       src: '/tabletop/tabletop-interface.png',
       alt: 'Screenshot of the Tabletop platform showing the website editor and content management tools.'
     },
+    featuresTitle: 'Built for busy restaurant teams',
     features: [
       'Web hosting included. Connect your domain and you are live.',
       'Built-in content management with menu import and export.',
@@ -377,6 +382,8 @@ export const products: ProductDefinition[] = [
       'Optional reservations: request workflows, guest tracking, and a management dashboard for fine dining teams.',
       'Optional analytics: traffic, page visits, and content engagement metrics.'
     ],
+    pricingIntro:
+      'Hosting is required to run your site. Add reservations and analytics whenever they make sense for your business.',
     pricingPlans: [
       {
         name: 'Hosting',
@@ -402,12 +409,66 @@ export const products: ProductDefinition[] = [
         optional: true
       }
     ]
+  },
+  {
+    slug: 'portfolio',
+    kind: 'platform',
+    name: 'Portfolio',
+    tagline: 'A portfolio website platform for artists and creatives',
+    summary:
+      'Portfolio helps artists and creatives put their work online without a months-long custom build. Connect your domain, organize your galleries, and give visitors a simple way to explore what you make and reach out.',
+    description: [
+      'Showing your work online should not require learning web design or wrangling plugins. Portfolio gives painters, photographers, illustrators, and other creatives a ready-made site with the pages galleries need, plus a content editor so you can make it yours.',
+      'Most pages are optional, so your site stays as simple or as full as you want. Whether you are building a first portfolio or refreshing an older one, Portfolio keeps the focus on your work while you stay in control of what goes live.'
+    ],
+    demoUrl: 'https://photography.quintinherb.net',
+    featuresTitle: 'Built for artists and creatives',
+    features: [
+      'Web hosting included. Connect your domain and you are live.',
+      'Content management for your pages, galleries, fonts, colors, and navigation.',
+      'Optional splash page to greet visitors before they enter the site.',
+      'Organize work into galleries with titles, descriptions, and featured thumbnails.',
+      'Contact form with built-in spam protection. Submissions appear in your dashboard.',
+      'Link to your shop on Etsy, Redbubble, or another platform.',
+      'Link to your various social media profiles easily.'
+    ],
+    pricingIntro:
+      'Hosting is required to run your site. Add daily backups and analytics when you want extra protection and insight into how people find your work.',
+    pricingPlans: [
+      {
+        name: 'Hosting',
+        price: '$14.00',
+        period: 'month',
+        description:
+          'Core Portfolio platform access, website hosting, and visual content editor.'
+      },
+      {
+        name: 'Daily Backups & Analytics',
+        price: '$5.00',
+        period: 'month',
+        description:
+          'Daily backups for peace of mind plus visitor analytics in your dashboard.',
+        optional: true
+      }
+    ],
+    documents: [
+      {
+        slug: 'features-and-customizations',
+        title: 'Features & Customizations',
+        summary:
+          'An overview of available pages, gallery options, and site-wide customizations in Portfolio.',
+        to: '/portfolio/Features_and_Customizations.pdf',
+        external: true
+      }
+    ]
   }
 ]
 
 export const serviceSlugs = services.map((service) => `/services/${service.slug}`)
 export const productSlugs = products.map((product) => `/products/${product.slug}`)
-export const productDocumentRoutes = products.flatMap((product) => product.documents?.map((document) => document.to) ?? [])
+export const productDocumentRoutes = products.flatMap(
+  (product) => product.documents?.filter((document) => !document.external).map((document) => document.to) ?? []
+)
 
 export function getServiceBySlug(slug: string) {
   return services.find((service) => service.slug === slug)

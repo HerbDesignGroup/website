@@ -15,6 +15,8 @@ if (!matchedProduct) {
 
 const product = matchedProduct
 const isPlatform = computed(() => product.kind === 'platform')
+const featuresTitle = computed(() => product.featuresTitle ?? 'Platform features')
+const pricingIntro = computed(() => product.pricingIntro ?? 'Choose the plan that fits your needs.')
 const { releases } = useProductReleases(product)
 const latestRelease = computed(() => releases.value[0] ?? null)
 const olderReleases = computed(() => releases.value.slice(1))
@@ -163,7 +165,7 @@ watch(() => route.query.checkout_id, () => {
       <div class="container">
         <SectionHeading
           eyebrow="Features"
-          title="Built for busy restaurant teams"
+          :title="featuresTitle"
         />
 
         <div class="card">
@@ -179,7 +181,7 @@ watch(() => route.query.checkout_id, () => {
         <SectionHeading
           eyebrow="Pricing"
           title="Simple monthly plans"
-          intro="Hosting is required to run your site. Add reservations and analytics whenever they make sense for your business."
+          :intro="pricingIntro"
         />
 
         <div class="card-grid pricing-grid">
@@ -230,7 +232,16 @@ watch(() => route.query.checkout_id, () => {
             <p class="eyebrow">Document</p>
             <h3>{{ document.title }}</h3>
             <p>{{ document.summary }}</p>
-            <NuxtLink :to="document.to" class="text-link">Read</NuxtLink>
+            <a
+              v-if="document.external"
+              :href="document.to"
+              class="text-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View PDF
+            </a>
+            <NuxtLink v-else :to="document.to" class="text-link">Read</NuxtLink>
           </article>
         </div>
       </div>
