@@ -9,7 +9,7 @@ const visibleProducts = getVisibleProducts()
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <p class="eyebrow">{{ siteConfig.companyName }}</p>
+        <p class="footer-brand">{{ siteConfig.companyName }}</p>
         <h2>Thoughtful digital work, built to last</h2>
         <p class="footer-copy">
           {{ siteConfig.intro }}

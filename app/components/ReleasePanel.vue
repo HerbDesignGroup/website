@@ -69,7 +69,6 @@ function getPlatformLabel(releaseDownload: { label: string; url: string }) {
   <section class="release-panel">
     <div class="release-panel__header">
       <SectionHeading
-        eyebrow="Downloads"
         title="Downloads"
       />
     </div>
@@ -77,7 +76,7 @@ function getPlatformLabel(releaseDownload: { label: string; url: string }) {
     <div v-if="latestRelease" class="card release-card release-card--latest">
       <div class="release-card__top">
         <div>
-          <p class="eyebrow">Latest version</p>
+          <p class="muted">Latest version</p>
           <h3>{{ latestRelease.name || latestRelease.version }}</h3>
           <p class="muted">{{ formatDate(latestRelease.publishedAt) }}</p>
         </div>
@@ -110,7 +109,7 @@ function getPlatformLabel(releaseDownload: { label: string; url: string }) {
 
     <div v-if="olderReleases.length" class="card archive-card">
       <div class="archive-card__heading">
-        <p class="eyebrow">Past versions</p>
+        <h3>Past versions</h3>
       </div>
 
       <div class="archive-accordion">

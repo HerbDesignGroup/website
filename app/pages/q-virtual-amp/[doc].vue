@@ -193,7 +193,6 @@ useSeoMeta({
 <template>
   <div>
     <HeroSection
-      eyebrow="Q Virtual Amp docs"
       :title="documentInfo.title"
       :intro="documentInfo.summary"
       :actions="[
@@ -204,10 +203,6 @@ useSeoMeta({
     <section class="section-block">
       <div class="container">
         <article class="card doc-shell">
-          <div class="doc-meta">
-            <p class="eyebrow">Documentation</p>
-          </div>
-
           <div class="doc-content" v-html="renderedHtml" />
         </article>
       </div>
@@ -218,16 +213,6 @@ useSeoMeta({
 <style scoped>
 .doc-shell {
   padding: clamp(1.25rem, 2vw, 2rem);
-}
-
-.doc-meta {
-  display: grid;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-}
-
-.doc-meta p {
-  margin: 0;
 }
 
 .doc-content {

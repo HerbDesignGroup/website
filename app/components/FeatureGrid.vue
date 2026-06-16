@@ -2,7 +2,6 @@
 interface FeatureItem {
   title: string
   text: string
-  eyebrow?: string
   bullets?: string[]
   to?: string
   linkText?: string
@@ -20,7 +19,6 @@ withDefaults(defineProps<{
 <template>
   <div class="card-grid" :class="{ 'card-grid--two': columns === 2 }">
     <article v-for="item in items" :key="item.title" class="card card--feature">
-      <p v-if="item.eyebrow" class="eyebrow">{{ item.eyebrow }}</p>
       <h3>{{ item.title }}</h3>
       <p>{{ item.text }}</p>
 

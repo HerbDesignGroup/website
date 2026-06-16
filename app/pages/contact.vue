@@ -12,7 +12,6 @@ useSeoMeta({
 <template>
   <div>
     <HeroSection
-      eyebrow="Contact"
       title="Get in touch with Herb Design Group"
       intro="For general questions or support needs, reach out directly using the contact details below."
     />
@@ -20,7 +19,6 @@ useSeoMeta({
     <section class="section-block">
       <div class="container split-section">
         <div class="card">
-          <p class="eyebrow">Email</p>
           <h3>Reach the right inbox</h3>
           <ul class="footer-links contact-links">
             <li>
@@ -35,7 +33,6 @@ useSeoMeta({
         </div>
 
         <div class="card">
-          <p class="eyebrow">Social</p>
           <h3>Connect online</h3>
           <ul class="footer-links social-icon-links">
             <li>

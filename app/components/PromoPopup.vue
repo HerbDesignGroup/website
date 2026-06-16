@@ -38,7 +38,7 @@ onMounted(() => {
       ×
     </button>
 
-    <p class="promo-popup__eyebrow">Limited-time offer</p>
+    <p class="promo-popup__label">Limited-time offer</p>
     <h2>Use code <code>QVALAUNCH</code> for 50% off Q Virtual Amp.</h2>
     <p class="promo-popup__copy">
       Save on your license through <strong>May 31</strong>, then jump into a streamlined virtual amp and pedalboard setup.

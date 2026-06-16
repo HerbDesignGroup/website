@@ -73,7 +73,6 @@ onUnmounted(() => {
           ×
         </button>
 
-        <p class="eyebrow">Purchase complete</p>
         <h2 id="purchase-thanks-title">Thank you for your purchase</h2>
         <p class="purchase-thanks-dialog__intro">
           We appreciate your support for <strong>{{ productName }}</strong>.

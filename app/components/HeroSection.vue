@@ -7,7 +7,6 @@ interface HeroAction {
 }
 
 defineProps<{
-  eyebrow?: string
   title: string
   intro: string
   actions?: HeroAction[]
@@ -18,7 +17,6 @@ defineProps<{
   <section class="hero-section">
     <div class="container hero-layout">
       <div class="hero-copy">
-        <p v-if="eyebrow" class="eyebrow">{{ eyebrow }}</p>
         <h1>{{ title }}</h1>
         <p class="hero-intro">{{ intro }}</p>
 

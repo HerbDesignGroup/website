@@ -16,7 +16,6 @@ const service = matchedService
 const relatedServices = services
   .filter((entry) => entry.slug !== service.slug)
   .map((entry) => ({
-    eyebrow: 'Also available',
     title: entry.name,
     text: entry.summary,
     to: `/services/${entry.slug}`,
@@ -34,7 +33,6 @@ useSeoMeta({
 <template>
   <div>
     <HeroSection
-      eyebrow="Service"
       :title="service.name"
       :intro="service.summary"
       :actions="[
@@ -46,7 +44,6 @@ useSeoMeta({
       <div class="container split-section">
         <div>
           <SectionHeading
-            eyebrow="Overview"
             :title="`What ${service.name.toLowerCase()} looks like with Herb Design Group`"
           />
 
@@ -56,7 +53,6 @@ useSeoMeta({
         </div>
 
         <div class="card">
-          <p class="eyebrow">Included focus areas</p>
           <h3>How we can help</h3>
           <ul class="bullet-list">
             <li v-for="item in service.deliverables" :key="item">{{ item }}</li>
@@ -68,7 +64,6 @@ useSeoMeta({
     <section class="section-block section-block--soft">
       <div class="container">
         <SectionHeading
-          eyebrow="Related services"
           title="Need support in another area?"
           intro="The work often overlaps, so it is easy to connect website, hosting, search, and software needs under one roof."
         />

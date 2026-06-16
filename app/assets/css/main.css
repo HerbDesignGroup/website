@@ -475,7 +475,7 @@ summary,
   letter-spacing: 0.08em;
 }
 
-.promo-popup__eyebrow {
+.promo-popup__label {
   margin: 0 0 0.45rem;
   font-size: 0.78rem;
   font-weight: 700;
@@ -558,10 +558,6 @@ summary,
   background: linear-gradient(90deg, var(--primary), var(--accent));
 }
 
-.purchase-thanks-dialog .eyebrow {
-  margin: 0 0 0.5rem;
-}
-
 .purchase-thanks-dialog h2 {
   margin: 0 0 0.75rem;
   font-size: clamp(1.35rem, 1rem + 1vw, 1.65rem);
@@ -635,30 +631,6 @@ summary,
 .section-heading--center {
   text-align: center;
   margin-inline: auto;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 0 0 0.45rem;
-  padding: 0.38rem 0.72rem;
-  border-radius: 999px;
-  border: 1px solid rgba(98, 114, 84, 0.12);
-  background: rgba(98, 114, 84, 0.08);
-  color: var(--primary-dark);
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.eyebrow::before {
-  content: "";
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
 }
 
 .callout-panel,
@@ -960,16 +932,6 @@ summary,
   color: rgba(255, 255, 255, 0.92);
 }
 
-.spotlight-grid .card .eyebrow {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.12);
-  color: #fff;
-}
-
-.spotlight-grid .card .eyebrow::before {
-  background: #fff;
-}
-
 .site-footer {
   padding-top: 0;
   border-top: 0;
@@ -993,14 +955,10 @@ summary,
   color: rgba(255, 255, 255, 0.8);
 }
 
-.site-footer .eyebrow {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.12);
+.footer-brand {
+  margin: 0 0 0.45rem;
+  font-weight: 600;
   color: #fff;
-}
-
-.site-footer .eyebrow::before {
-  background: #fff;
 }
 
 .footer-links {

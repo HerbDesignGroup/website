@@ -120,7 +120,6 @@ watch(() => route.query.checkout_id, () => {
     />
 
     <HeroSection
-      eyebrow="Product"
       :title="product.name"
       :intro="product.summary"
       :actions="heroActions"
@@ -130,7 +129,6 @@ watch(() => route.query.checkout_id, () => {
       <div class="container split-section">
         <div>
           <SectionHeading
-            eyebrow="Overview"
             :title="product.tagline"
           />
 
@@ -144,7 +142,6 @@ watch(() => route.query.checkout_id, () => {
         </div>
 
         <div v-else-if="!isPlatform" class="card">
-          <p class="eyebrow">Purchase</p>
           <h3>Get your license and start playing.</h3>
           <p>
             Purchase Q Virtual Amp securely below. Once licensed, you can download the current build and get right into your practice setup.
@@ -164,7 +161,6 @@ watch(() => route.query.checkout_id, () => {
     <section v-if="isPlatform && product.features?.length" class="section-block section-block--soft">
       <div class="container">
         <SectionHeading
-          eyebrow="Features"
           :title="featuresTitle"
         />
 
@@ -179,7 +175,6 @@ watch(() => route.query.checkout_id, () => {
     <section v-if="isPlatform && product.pricingPlans?.length" class="section-block">
       <div class="container">
         <SectionHeading
-          eyebrow="Pricing"
           title="Simple monthly plans"
           :intro="pricingIntro"
         />
@@ -223,13 +218,11 @@ watch(() => route.query.checkout_id, () => {
     <section v-if="product.documents?.length" class="section-block section-block--soft">
       <div class="container">
         <SectionHeading
-          eyebrow="Documentation"
           title="Guides, setup help, and policies"
         />
 
         <div class="card-grid card-grid--two">
           <article v-for="document in product.documents" :key="document.slug" class="card card--feature">
-            <p class="eyebrow">Document</p>
             <h3>{{ document.title }}</h3>
             <p>{{ document.summary }}</p>
             <a
@@ -252,6 +245,30 @@ watch(() => route.query.checkout_id, () => {
 <style scoped>
 .pricing-grid {
   margin-top: 1.5rem;
+}
+
+.pricing-card .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.45rem;
+  padding: 0.38rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(98, 114, 84, 0.12);
+  background: rgba(98, 114, 84, 0.08);
+  color: var(--primary-dark);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pricing-card .eyebrow::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
 }
 
 .pricing-card__price {
