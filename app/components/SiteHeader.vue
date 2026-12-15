@@ -52,6 +52,7 @@ watch(isMenuOpen, (open) => {
 
       <button
         class="nav-toggle"
+        :class="{ 'nav-toggle--open': isMenuOpen }"
         type="button"
         :aria-expanded="isMenuOpen"
         aria-controls="primary-navigation"
@@ -62,6 +63,7 @@ watch(isMenuOpen, (open) => {
       </button>
 
       <nav id="primary-navigation" class="site-nav" :class="{ 'is-open': isMenuOpen }" aria-label="Primary">
+        <div class="site-nav__inner">
         <ul class="nav-list">
           <li v-for="item in siteConfig.navigation" :key="item.label" class="nav-item">
             <NuxtLink
@@ -86,19 +88,22 @@ watch(isMenuOpen, (open) => {
               </button>
 
               <div class="dropdown-panel" :aria-label="`${item.label} submenu`">
-                <NuxtLink
-                  v-for="child in item.children"
-                  :key="child.to"
-                  :to="child.to"
-                  class="dropdown-link"
-                  @click="closeNav"
-                >
-                  {{ child.label }}
-                </NuxtLink>
+                <div class="dropdown-panel__inner">
+                  <NuxtLink
+                    v-for="child in item.children"
+                    :key="child.to"
+                    :to="child.to"
+                    class="dropdown-link"
+                    @click="closeNav"
+                  >
+                    {{ child.label }}
+                  </NuxtLink>
+                </div>
               </div>
             </div>
           </li>
         </ul>
+        </div>
       </nav>
     </div>
   </header>
