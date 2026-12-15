@@ -5,6 +5,11 @@ import privacyPolicySource from '../../../public/q-virtual-amp/privacy-policy.md
 import termsOfServiceSource from '../../../public/q-virtual-amp/terms-of-service.md?raw'
 import { getQvaDocumentBySlug } from '~/data/site'
 
+throw createError({
+  statusCode: 404,
+  statusMessage: 'Not found'
+})
+
 const route = useRoute()
 const documentInfo = getQvaDocumentBySlug(route.params.doc as string)
 

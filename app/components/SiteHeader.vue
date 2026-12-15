@@ -9,6 +9,21 @@ function toggleGroup(label: string) {
   openGroup.value = openGroup.value === label ? null : label
 }
 
+function onGroupLabelClick(label: string) {
+  if (!import.meta.client) {
+    return
+  }
+
+  if (window.matchMedia('(max-width: 899px)').matches) {
+    toggleGroup(label)
+  }
+}
+
+function closeNav() {
+  isMenuOpen.value = false
+  openGroup.value = null
+}
+
 watch(
   () => route.fullPath,
   () => {
@@ -31,7 +46,7 @@ watch(isMenuOpen, (open) => {
         <img src="/hdg-logo.svg" alt="" class="brand-logo" />
         <span class="brand-copy">
           <strong>{{ siteConfig.companyName }}</strong>
-          <small>{{ siteConfig.taglineShort }}</small>
+          <small class="brand-tagline">{{ siteConfig.taglineShort }}</small>
         </span>
       </NuxtLink>
 
@@ -42,7 +57,8 @@ watch(isMenuOpen, (open) => {
         aria-controls="primary-navigation"
         @click="isMenuOpen = !isMenuOpen"
       >
-        Menu
+        <span class="nav-toggle__bars" aria-hidden="true" />
+        <span class="sr-only">Menu</span>
       </button>
 
       <nav id="primary-navigation" class="site-nav" :class="{ 'is-open': isMenuOpen }" aria-label="Primary">
@@ -52,6 +68,7 @@ watch(isMenuOpen, (open) => {
               v-if="item.to"
               :to="item.to"
               class="nav-link"
+              :class="{ 'nav-link--cta': item.to === '/contact' }"
               @click="isMenuOpen = false"
             >
               {{ item.label }}
@@ -63,7 +80,7 @@ watch(isMenuOpen, (open) => {
                 class="nav-group__label"
                 :aria-label="`${item.label} menu`"
                 :aria-expanded="openGroup === item.label"
-                @click="toggleGroup(item.label)"
+                @click="onGroupLabelClick(item.label)"
               >
                 {{ item.label }}
               </button>
@@ -74,7 +91,7 @@ watch(isMenuOpen, (open) => {
                   :key="child.to"
                   :to="child.to"
                   class="dropdown-link"
-                  @click="isMenuOpen = false"
+                  @click="closeNav"
                 >
                   {{ child.label }}
                 </NuxtLink>

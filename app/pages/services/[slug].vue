@@ -33,6 +33,8 @@ useSeoMeta({
 <template>
   <div>
     <HeroSection
+      layout="compact"
+      eyebrow="Services"
       :title="service.name"
       :intro="service.summary"
       :actions="[
@@ -52,7 +54,7 @@ useSeoMeta({
           </div>
         </div>
 
-        <div class="card">
+        <div class="card card--panel">
           <h3>How we can help</h3>
           <ul class="bullet-list">
             <li v-for="item in service.deliverables" :key="item">{{ item }}</li>

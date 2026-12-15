@@ -103,7 +103,7 @@ export const siteConfig = {
     {
       label: 'Products',
       children: [
-        { label: 'Q Virtual Amp', to: '/products/q-virtual-amp' },
+        // { label: 'Q Virtual Amp', to: '/products/q-virtual-amp' },
         { label: 'Tabletop', to: '/products/tabletop' },
         { label: 'Portfolio', to: '/products/portfolio' }
       ]
@@ -217,6 +217,7 @@ export const services: ServiceDefinition[] = [
 ]
 
 export const products: ProductDefinition[] = [
+  /*
   {
     slug: 'q-virtual-amp',
     name: 'Q Virtual Amp',
@@ -272,7 +273,7 @@ export const products: ProductDefinition[] = [
     releases: [
       {
         version: 'v1.0.1',
-        name: 'v1.0.1 — First Release',
+        name: 'v1.0.1, first release',
         publishedAt: '2026-04-05',
         notes: [
           'The initial release of Q Virtual Amp.'
@@ -287,13 +288,14 @@ export const products: ProductDefinition[] = [
       }
     ]
   },
+  */
   {
     slug: 'quantum-photoboom',
     hidden: true,
     name: 'Quantum Photoboom',
     tagline: 'RAW-capable photo editing with photobooks, precise adjustments, and flexible export',
     summary:
-      'Quantum Photoboom is a robust desktop photo editor built for RAW files and common image formats. Organize work into photobooks, refine tone and color with a full editing toolkit, and export finished images locally—all without handing your photos off to the cloud.',
+      'Quantum Photoboom is a robust desktop photo editor built for RAW files and common image formats. Organize work into photobooks, refine tone and color with a full editing toolkit, and export finished images locally without handing your photos off to the cloud.',
     description: [
       'Quantum Photoboom gives photographers a focused environment to import, review, and edit entire sets: a live preview, histogram-aware controls, masking, and a filmstrip that keeps every image in the photobook within reach.',
       'From global exposure and color grading to lens corrections, noise reduction, and batch-friendly export to JPEG, PNG, or WEBP, the app is designed for a fast, dependable workflow that stays on your machine. Download today and get started with your free 14-day free trial!  No sign up or credit card necessary!'
@@ -345,7 +347,7 @@ export const products: ProductDefinition[] = [
     releases: [
       {
         version: 'v0.1.0',
-        name: 'v0.1.0 — First Release',
+        name: 'v0.1.0, first release',
         publishedAt: '2026-05-15',
         notes: ['The initial release of Quantum Photoboom.'],
         downloads: [
@@ -362,7 +364,7 @@ export const products: ProductDefinition[] = [
     slug: 'tabletop',
     kind: 'platform',
     name: 'Tabletop',
-    tagline: 'A restaurant website platform that gets you online fast',
+    tagline: 'Get up and running in no time with a sleek, professional website for your restaurant.  Tabletop is stocked with everything your restaurant needs in a website, be it menus, reservations, or analytics.',
     summary:
       'Tabletop helps restaurant owners launch and manage a professional web presence without a long build cycle. Connect your domain, keep your menu current, and give guests clear paths to order, reach out, or request a table.',
     description: [
@@ -414,7 +416,7 @@ export const products: ProductDefinition[] = [
     slug: 'portfolio',
     kind: 'platform',
     name: 'Portfolio',
-    tagline: 'A portfolio website platform for artists and creatives',
+    tagline: 'For artists and creatives building their professional profile, Portfolio is the perfect way to easily showcase your work.  Build your own galleries, connect with your audience, and get started in no time!',
     summary:
       'Portfolio helps artists and creatives put their work online without a months-long custom build. Connect your domain, organize your galleries, and give visitors a simple way to explore what you make and reach out.',
     description: [

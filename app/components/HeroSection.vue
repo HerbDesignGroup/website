@@ -6,17 +6,25 @@ interface HeroAction {
   variant?: 'primary' | 'secondary'
 }
 
-defineProps<{
-  title: string
-  intro: string
-  actions?: HeroAction[]
-}>()
+withDefaults(
+  defineProps<{
+    title: string
+    intro: string
+    eyebrow?: string
+    actions?: HeroAction[]
+    layout?: 'editorial' | 'compact'
+  }>(),
+  {
+    layout: 'editorial'
+  }
+)
 </script>
 
 <template>
-  <section class="hero-section">
-    <div class="container hero-layout">
+  <section class="hero-section" :class="layout === 'compact' ? 'hero-section--compact' : 'hero-section--editorial'">
+    <div class="container">
       <div class="hero-copy">
+        <p v-if="eyebrow" class="hero-eyebrow">{{ eyebrow }}</p>
         <h1>{{ title }}</h1>
         <p class="hero-intro">{{ intro }}</p>
 

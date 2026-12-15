@@ -120,6 +120,8 @@ watch(() => route.query.checkout_id, () => {
     />
 
     <HeroSection
+      layout="compact"
+      eyebrow="Products"
       :title="product.name"
       :intro="product.summary"
       :actions="heroActions"
@@ -142,9 +144,9 @@ watch(() => route.query.checkout_id, () => {
         </div>
 
         <div v-else-if="!isPlatform" class="card">
-          <h3>Get your license and start playing.</h3>
+          <h3>Get your license and get started.</h3>
           <p>
-            Purchase Q Virtual Amp securely below. Once licensed, you can download the current build and get right into your practice setup.
+            Purchase {{ product.name }} securely below. Once licensed, you can download the current build whenever you need it.
           </p>
           <a
             :href="purchaseUrl"
