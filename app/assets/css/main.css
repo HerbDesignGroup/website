@@ -1561,9 +1561,13 @@ summary,
 @media (max-width: 899px) {
   .header-inner {
     flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 0.65rem 1rem;
-    padding: 0.75rem 0 0.45rem;
+    align-items: center;
+    gap: 0;
+    padding: 0.75rem 0 0.55rem;
+  }
+
+  .header-inner:has(.site-nav.is-open) {
+    row-gap: 0.55rem;
   }
 
   .brand {
@@ -1575,44 +1579,38 @@ summary,
   }
 
   .site-nav {
-    flex: 1 0 100%;
-    max-height: 0;
+    flex: 0 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-rows: 0fr;
     margin: 0;
     padding: 0;
     overflow: hidden;
-    opacity: 0;
-    visibility: hidden;
+    contain: layout;
     pointer-events: none;
+    visibility: hidden;
     transition:
-      max-height 0.42s cubic-bezier(0.4, 0, 0.2, 1),
-      opacity 0.28s ease,
-      visibility 0.42s step-end;
+      grid-template-rows 0.34s cubic-bezier(0.33, 1, 0.68, 1),
+      visibility 0s linear 0.34s;
   }
 
   .site-nav.is-open {
-    max-height: min(70vh, 36rem);
-    padding-top: 0.35rem;
-    opacity: 1;
-    visibility: visible;
+    padding: 0.55rem 0;
+    grid-template-rows: 1fr;
     pointer-events: auto;
+    visibility: visible;
     transition:
-      max-height 0.42s cubic-bezier(0.4, 0, 0.2, 1),
-      opacity 0.32s ease 0.04s,
+      grid-template-rows 0.34s cubic-bezier(0.33, 1, 0.68, 1),
       visibility 0s;
   }
 
   .site-nav__inner {
-    padding-bottom: 0;
+    min-height: 0;
+    overflow: hidden;
   }
 
   .site-nav .nav-list {
     margin: 0;
-    transform: translateY(-0.25rem);
-    transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .site-nav.is-open .nav-list {
-    transform: translateY(0);
   }
 
   .nav-list {
@@ -1687,7 +1685,7 @@ summary,
     background: #fff;
     border: 0;
     border-radius: 0;
-    transition: grid-template-rows 0.34s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: grid-template-rows 0.3s cubic-bezier(0.33, 1, 0.68, 1);
   }
 
   .nav-group .dropdown-panel__inner {
@@ -1760,12 +1758,7 @@ summary,
   .nav-toggle__bars::before,
   .nav-toggle__bars::after,
   .site-nav,
-  .site-nav .nav-list,
   .nav-group .dropdown-panel {
     transition: none !important;
-  }
-
-  .site-nav .nav-list {
-    transform: none;
   }
 }
