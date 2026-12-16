@@ -53,9 +53,9 @@ useSeoMeta({
           </div>
         </div>
 
-        <div class="card card--panel">
-          <h3>How we can help</h3>
-          <ul class="bullet-list">
+        <div class="cta-band__panel service-help-panel">
+          <h3>How we can help:</h3>
+          <ul class="service-help-panel__list">
             <li v-for="item in service.deliverables" :key="item">{{ item }}</li>
           </ul>
         </div>

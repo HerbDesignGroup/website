@@ -873,6 +873,53 @@ summary,
   border-color: transparent;
 }
 
+.service-help-panel {
+  align-self: center;
+  justify-content: flex-start;
+  gap: 0.7rem;
+  height: fit-content;
+  padding: 1.05rem 1.2rem;
+}
+
+.service-help-panel h3 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.service-help-panel__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.service-help-panel__list li {
+  position: relative;
+  padding-left: 1.15rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.service-help-panel__list li + li {
+  margin-top: 0.55rem;
+}
+
+.service-help-panel__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px rgba(149, 166, 134, 0.35);
+}
+
 .process-rail {
   display: grid;
   gap: 1rem;
@@ -1541,6 +1588,10 @@ summary,
   .split-section,
   .spotlight-grid {
     grid-template-columns: 1.3fr 1fr;
+  }
+
+  .split-section:has(.service-help-panel) {
+    align-items: center;
   }
 
   .card-grid {
