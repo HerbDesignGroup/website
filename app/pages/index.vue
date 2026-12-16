@@ -33,7 +33,6 @@ useSeoMeta({
 <template>
   <div>
     <HeroSection
-      :eyebrow="`${siteConfig.location} · ${siteConfig.taglineShort}`"
       title="Consumer-focused digital products built to last"
       :intro="siteConfig.intro"
       :actions="[
@@ -45,7 +44,6 @@ useSeoMeta({
     <section id="products" class="section-block section-block--contrast">
       <div class="container">
         <SectionHeading
-          eyebrow="Solutions in a box"
           title="Platforms you can launch without starting from scratch"
           intro="We take the pain out of growing your online presence by offering a simple, packaged experience.  With transparent up-front pricing, you can get started in no time while having full control over your content!"
           align="center"
@@ -58,7 +56,6 @@ useSeoMeta({
       <div class="container editorial-split">
         <div class="editorial-split__copy">
           <SectionHeading
-            eyebrow="Partnership"
             title="A steady partner for the work that matters"
             :intro="siteConfig.blurb"
           />
@@ -73,7 +70,6 @@ useSeoMeta({
     <section class="section-block section-block--soft">
       <div class="container">
         <ManifestoBlock
-          eyebrow="Our values"
           title="The way we work is just as important as what we build"
           intro="Every engagement is shaped by practical communication and a long-view mindset."
           :items="valueCards"
@@ -84,7 +80,6 @@ useSeoMeta({
     <section id="services" class="section-block">
       <div class="container">
         <SectionHeading
-          eyebrow="Services"
           title="Support where your brand and infrastructure need it most"
           intro="From polished websites to custom internal tools, each service is designed to meet real business needs."
         />
@@ -96,7 +91,6 @@ useSeoMeta({
       <div class="container cta-band">
         <div class="cta-band__copy">
           <SectionHeading
-            eyebrow="No rush"
             title="Practical guidance without unnecessary pressure"
             intro="We would rather take the time to get it right than push you toward a quick finish that does not fit."
           />
@@ -114,14 +108,15 @@ useSeoMeta({
     <section class="section-block section-block--soft">
       <div class="container">
         <SectionHeading
-          eyebrow="Process"
           title="A calmer path from idea to launch"
           intro="We keep the work grounded, realistic, and aligned with your goals from the first conversation onward."
         />
         <div class="process-rail">
           <article v-for="step in processCards" :key="step.title" class="process-step">
-            <span class="process-step__number">{{ step.step }}</span>
-            <h3>{{ step.title }}</h3>
+            <div class="process-step__heading">
+              <span class="process-step__number">{{ step.step }}</span>
+              <h3>{{ step.title }}</h3>
+            </div>
             <p>{{ step.text }}</p>
           </article>
         </div>

@@ -23,7 +23,6 @@ function isPlatform(product: ProductDefinition) {
         <img :src="product.featureImage.src" :alt="product.featureImage.alt" loading="lazy" />
       </div>
       <div class="product-tile__copy">
-        <p v-if="!isPlatform(product)" class="product-tile__eyebrow">Software</p>
         <h3>{{ product.name }}</h3>
         <p>{{ product.tagline }}</p>
         <span class="product-tile__link">Explore</span>

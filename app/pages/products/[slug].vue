@@ -121,7 +121,6 @@ watch(() => route.query.checkout_id, () => {
 
     <HeroSection
       layout="compact"
-      eyebrow="Products"
       :title="product.name"
       :intro="product.summary"
       :actions="heroActions"
@@ -187,9 +186,6 @@ watch(() => route.query.checkout_id, () => {
             :key="plan.name"
             class="card card--feature pricing-card"
           >
-            <p class="eyebrow">
-              {{ plan.optional ? 'Optional add-on' : 'Required' }}
-            </p>
             <h3>{{ plan.name }}</h3>
             <p class="pricing-card__price">
               <strong>{{ plan.price }}</strong>
@@ -247,30 +243,6 @@ watch(() => route.query.checkout_id, () => {
 <style scoped>
 .pricing-grid {
   margin-top: 1.5rem;
-}
-
-.pricing-card .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 0 0 0.45rem;
-  padding: 0.38rem 0.72rem;
-  border-radius: 999px;
-  border: 1px solid rgba(98, 114, 84, 0.12);
-  background: rgba(98, 114, 84, 0.08);
-  color: var(--primary-dark);
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.pricing-card .eyebrow::before {
-  content: "";
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
 }
 
 .pricing-card__price {

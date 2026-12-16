@@ -34,7 +34,6 @@ useSeoMeta({
   <div>
     <HeroSection
       layout="compact"
-      eyebrow="Services"
       :title="service.name"
       :intro="service.summary"
       :actions="[

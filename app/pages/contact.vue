@@ -13,7 +13,6 @@ useSeoMeta({
   <div>
     <HeroSection
       layout="compact"
-      eyebrow="Contact"
       title="Get in touch with Herb Design Group"
       intro="For general questions or support needs, reach out directly using the contact details below."
     />

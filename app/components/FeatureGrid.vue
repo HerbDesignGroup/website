@@ -27,12 +27,11 @@ withDefaults(defineProps<{
     }"
   >
     <article
-      v-for="(item, index) in items"
+      v-for="item in items"
       :key="item.title"
       class="card card--feature"
       :class="{ 'card--bento': variant === 'bento' }"
     >
-      <span v-if="variant === 'bento'" class="card-index">{{ String(index + 1).padStart(2, '0') }}</span>
       <h3>{{ item.title }}</h3>
       <p>{{ item.text }}</p>
 

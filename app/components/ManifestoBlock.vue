@@ -5,7 +5,6 @@ interface ManifestoItem {
 }
 
 defineProps<{
-  eyebrow: string
   title: string
   intro?: string
   items: ManifestoItem[]
@@ -14,7 +13,7 @@ defineProps<{
 
 <template>
   <div class="manifesto-block">
-    <SectionHeading :eyebrow="eyebrow" :title="title" :intro="intro" />
+    <SectionHeading :title="title" :intro="intro" />
     <div class="manifesto-list">
       <article v-for="item in items" :key="item.title" class="manifesto-list__item">
         <h3>{{ item.title }}</h3>
